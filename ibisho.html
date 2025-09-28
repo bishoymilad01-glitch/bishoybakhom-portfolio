@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bishoy Bakhom - Graphic Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Style block for custom styles and animations -->
+    <style>
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #E5E7EB;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            overflow-x: hidden;
+        }
+
+        .spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.1) 0%, rgba(45, 212, 191, 0) 60%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: all 0.2s ease-out;
+            z-index: 0;
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #5eead4, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-bar {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+            height: 8px;
+        }
+
+        .skill-progress {
+            background-color: #2dd4bf;
+            height: 100%;
+        }
+
+        .interactive-card {
+            background-color: rgba(26, 42, 108, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 0 25px rgba(45, 212, 191, 0.2), 0 0 40px rgba(99, 102, 241, 0.15);
+            border-color: rgba(45, 212, 191, 0.4);
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+        .anim-delay-200 { animation-delay: 0.2s; }
+        .anim-delay-400 { animation-delay: 0.4s; }
+        .anim-delay-600 { animation-delay: 0.6s; }
+        .anim-delay-800 { animation-delay: 0.8s; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="spotlight"></div>
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-gray-900/50 backdrop-blur-md fixed w-full top-0 z-50 transition-all duration-300 border-b border-white/10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-2xl font-bold text-gradient">Bishoy Bakhom</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-gray-300 hover:text-teal-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="text-gray-300 hover:text-teal-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">About Me</a>
+                        <a href="#services" class="text-gray-300 hover:text-teal-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">What I Do</a>
+                        <a href="#projects" class="text-gray-300 hover:text-teal-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Projects</a>
+                        <a href="#contact" class="text-gray-300 hover:text-teal-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-feather="menu" class="block h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-800/90">
+                <a href="#home" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About Me</a>
+                <a href="#services" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">What I Do</a>
+                <a href="#projects" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Home Section -->
+        <section id="home" class="min-h-screen flex items-center">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+                    <!-- Text Column -->
+                    <div class="text-center md:text-left order-2 md:order-1">
+                        <h1 class="text-5xl md:text-7xl font-black tracking-tight uppercase fade-in-up anim-delay-400">
+                            Bishoy Bakhom
+                        </h1>
+                        <p class="mt-4 text-2xl md:text-3xl font-bold text-gradient fade-in-up anim-delay-600">
+                            GRAPHIC DESIGNER
+                        </p>
+                        <p class="mt-8 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto md:mx-0 fade-in-up anim-delay-800">
+                            Welcome to my world. Have a nice tour!
+                        </p>
+                        <div class="mt-12 fade-in-up" style="animation-delay: 1s;">
+                            <a href="#projects" class="bg-teal-500 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-600 transition duration-300 text-lg shadow-lg shadow-teal-500/20 transform hover:scale-105">
+                                View My Work
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Image Column -->
+                    <div class="fade-in-up anim-delay-200 order-1 md:order-2">
+                         <div class="relative w-80 h-80 lg:w-96 lg:h-96 mx-auto">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-teal-500 to-indigo-600 rounded-full blur-xl opacity-60"></div>
+                            <img src="uploaded:hgg.jpg-bb64e220-8662-4551-a14e-0e7433f9f0e0" alt="Bishoy Bakhom" class="relative w-full h-full rounded-full object-cover border-4 border-gray-800 shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="section section-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">About Me</h2>
+                    <p class="text-gray-400 mt-2">A little bit about my journey and skills.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                    <div class="lg:col-span-3">
+                        <h3 class="text-2xl font-bold text-white mb-4">Summary</h3>
+                        <div class="text-gray-300 leading-relaxed space-y-4">
+                           <p>Hello! My name is Bishoy Bakhom, a Graphic designer, More than 5 years of experience in advertising, social media, and video editing.</p>
+                           <p>I always like to develop myself by learning the new in my field, so I present my best in my work. Seeking to gain more experience and develop my soft and technical skills.</p>
+                           <p>I am skilled in designing visually appealing content for social media. Passionate about delivering innovative and visually engaging solutions that align with client goals. I am seeking a challenging and dynamic role in the Branding industry where I can continue to grow and develop my skills.</p>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mt-10 mb-4">Personal Skills</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-gray-700/50 text-teal-300 text-sm font-medium px-4 py-2 rounded-full">Communication</span>
+                            <span class="bg-gray-700/50 text-teal-300 text-sm font-medium px-4 py-2 rounded-full">Fast Learning</span>
+                            <span class="bg-gray-700/50 text-teal-300 text-sm font-medium px-4 py-2 rounded-full">Attention to details</span>
+                            <span class="bg-gray-700/50 text-teal-300 text-sm font-medium px-4 py-2 rounded-full">Time respecting</span>
+                            <span class="bg-gray-700/50 text-teal-300 text-sm font-medium px-4 py-2 rounded-full">Fast productivity</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h3 class="text-2xl font-bold text-white mb-4">Technical Skills</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-lg font-semibold mb-2 text-teal-400">Adobe Creative Suite</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center justify-between"><span>Adobe Photoshop</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 95%;"></div></div></li>
+                                    <li class="flex items-center justify-between"><span>Adobe Illustrator</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 90%;"></div></div></li>
+                                    <li class="flex items-center justify-between"><span>Adobe InDesign</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 80%;"></div></div></li>
+                                    <li class="flex items-center justify-between"><span>Adobe Premiere Pro</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 85%;"></div></div></li>
+                                    <li class="flex items-center justify-between"><span>Adobe After Effects</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 75%;"></div></div></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold mb-2 text-teal-400">Microsoft Office</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center justify-between"><span>Microsoft Word</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 95%;"></div></div></li>
+                                    <li class="flex items-center justify-between"><span>Microsoft Excel</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 80%;"></div></div></li>
+                                    <li class="flex items-center justify-between"><span>Microsoft PowerPoint</span> <div class="w-1/2 skill-bar"><div class="skill-progress" style="width: 90%;"></div></div></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. What I Do Section -->
+        <section id="services" class="section section-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">What I Do</h2>
+                    <p class="text-gray-400 mt-2">What I can do to help you achieve your goals.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="interactive-card p-8 rounded-lg">
+                        <i data-feather="share-2" class="w-12 h-12 text-teal-400 mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Social Media Design</h3>
+                        <p class="text-gray-400 mb-4">We all believe in the power of social media as a tool that helps you market your project and easily reach your audience.</p>
+                        <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="font-semibold text-teal-400 hover:text-teal-300 transition group">Check my Behance portfolio <span class="group-hover:translate-x-1 inline-block transition-transform">&rarr;</span></a>
+                    </div>
+                    <div class="interactive-card p-8 rounded-lg">
+                        <i data-feather="pen-tool" class="w-12 h-12 text-teal-400 mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Branding</h3>
+                        <p class="text-gray-400 mb-4">I help you build your own brand, including logo design, brand guidelines, visual identity and stationary.</p>
+                    </div>
+                    <div class="interactive-card p-8 rounded-lg">
+                        <i data-feather="film" class="w-12 h-12 text-teal-400 mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Video Editing</h3>
+                        <p class="text-gray-400 mb-4">I'm the story's neurosurgeon. I forge the neural pathways between moments and deliver the final emotional impact with precision.</p>
+                        <a href="https://www.youtube.com/@bishoybakhom" target="_blank" class="font-semibold text-teal-400 hover:text-teal-300 transition group">Check my YouTube channel <span class="group-hover:translate-x-1 inline-block transition-transform">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects Section -->
+        <section id="projects" class="section section-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">Projects</h2>
+                    <p class="text-gray-400 mt-2">I’m thrilled to share my portfolio with you. Have a nice tour!</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="group block interactive-card rounded-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/101827/FFFFFF?text=Project+1" alt="Project 1" class="w-full h-full object-cover">
+                    </a>
+                    <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="group block interactive-card rounded-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/101827/FFFFFF?text=Project+2" alt="Project 2" class="w-full h-full object-cover">
+                    </a>
+                    <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="group block interactive-card rounded-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/101827/FFFFFF?text=Project+3" alt="Project 3" class="w-full h-full object-cover">
+                    </a>
+                     <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="group block interactive-card rounded-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/101827/FFFFFF?text=Project+4" alt="Project 4" class="w-full h-full object-cover">
+                    </a>
+                    <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="group block interactive-card rounded-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/101827/FFFFFF?text=Project+5" alt="Project 5" class="w-full h-full object-cover">
+                    </a>
+                    <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="group block interactive-card rounded-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/101827/FFFFFF?text=Project+6" alt="Project 6" class="w-full h-full object-cover">
+                    </a>
+                </div>
+                 <div class="text-center mt-12">
+                    <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="bg-teal-500 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-600 transition duration-300 text-lg shadow-lg shadow-teal-500/20 transform hover:scale-105">
+                        See More on Behance
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="section section-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">Get In Touch</h2>
+                    <p class="text-gray-400 mt-2">I'm available for freelance work. Let's create something amazing together!</p>
+                </div>
+                <div class="max-w-lg mx-auto text-center">
+                    <a href="mailto:bishoy.bakhom@example.com" class="text-2xl text-gradient font-semibold hover:brightness-125 transition">
+                        bishoy.bakhom@example.com
+                    </a>
+                    <div class="flex justify-center space-x-6 mt-8">
+                        <a href="https://www.behance.net/bishoy_bakhom" target="_blank" class="text-gray-400 hover:text-teal-400 transition transform hover:scale-110"><i data-feather="link" class="w-8 h-8"></i></a>
+                        <a href="https://www.youtube.com/@bishoybakhom" target="_blank" class="text-gray-400 hover:text-teal-400 transition transform hover:scale-110"><i data-feather="youtube" class="w-8 h-8"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-teal-400 transition transform hover:scale-110"><i data-feather="linkedin" class="w-8 h-8"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-teal-400 transition transform hover:scale-110"><i data-feather="facebook" class="w-8 h-8"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="border-t border-white/10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-500">
+            <p>&copy; 2024 Bishoy Bakhom. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        feather.replace();
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = mobileMenuButton.querySelector('i');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.setAttribute('data-feather', mobileMenu.classList.contains('hidden') ? 'menu' : 'x');
+            feather.replace();
+        });
+        
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-feather', 'menu');
+                feather.replace();
+            });
+        });
+
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('bg-gray-900/80', window.scrollY > 50);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('section-visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.section-hidden').forEach((el) => observer.observe(el));
+
+        const spotlight = document.querySelector('.spotlight');
+        window.addEventListener('mousemove', (e) => {
+            requestAnimationFrame(() => {
+                spotlight.style.left = `${e.clientX}px`;
+                spotlight.style.top = `${e.clientY}px`;
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
